@@ -1,0 +1,31 @@
+﻿pregunta;respuesta
+"Agua
+Dominación
+¿A qué elemento domina?";Fuego
+"Metal
+Producción
+¿A qué elemento produce?";Agua
+"Tierra
+Producción
+¿A qué elemento produce?";Metal
+"Madera
+Dominación
+¿A qué elemento domina?";Tierra
+"Agua
+Producción
+¿A qué elemento produce?";Madera
+"Fuego
+Dominación
+¿A qué elemento domina?";Metal
+"Madera
+Producción
+¿A qué elemento produce?";Fuego
+"Tierra
+Dominación
+¿A qué elemento domina?";Agua
+"Fuego
+Producción
+¿A qué elemento produce?";Tierra
+"Metal
+Dominación
+¿A qué elemento domina?";Madera
