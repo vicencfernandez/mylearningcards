@@ -44,6 +44,7 @@ p { margin: 0 0 12px; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
 .principal { background: var(--azul); color: var(--sobre-azul); font-weight: 600; border-radius: 12px; padding: 14px 18px; width: 100%; min-height: 50px; }
+.secundario { background: var(--papel); color: var(--azul); font-weight: 600; border-radius: 12px; padding: 14px 18px; width: 100%; min-height: 50px; }
 .enlace { color: var(--azul); min-height: 44px; padding: 0 4px; }
 .enlace:disabled { color: var(--suave); opacity: .5; }
 
@@ -110,8 +111,7 @@ function avisar(texto) {
 }
 
 // Número de día en hora local, para que "mañana" sea mañana en el calendario.
-function hoy() {
-  const d = new Date();
+function hoy(d = new Date()) {
   return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 }
 
@@ -365,9 +365,13 @@ function barajar(lista) {
   return a;
 }
 
-function empezar(deck, libre = false) {
+const repasadasHoy = deck => deck.tarjetas.filter(t => progreso[t.id] && hoy(new Date(progreso[t.id].t)) === hoy());
+
+// Con una lista de tarjetas en "practica", la sesión no cambia el calendario.
+function empezar(deck, practica = null) {
   const p = pendientes(deck);
-  const cola = libre ? barajar(deck.tarjetas) : [...barajar(p.repasos), ...p.nuevas];
+  const libre = !!practica;
+  const cola = libre ? barajar(practica) : [...barajar(p.repasos), ...p.nuevas];
   sesion = { deck, libre, cola, hechas: 0, girada: false, anterior: null };
   if (cola.length) verTarjeta(); else verFin();
 }
@@ -430,11 +434,14 @@ function verFin() {
   vista = 'fin';
   const { deck, hechas, anterior } = sesion;
   const { proximo } = pendientes(deck);
+  const deHoy = repasadasHoy(deck);
   pintar(el('div', { className: 'fin' },
     el('h1', { textContent: hechas ? 'Deck terminado' : 'Nada pendiente hoy' }),
     el('p', { className: 'suave', textContent: `${deck.nombre}. ${hechas ? `${plural(hechas, 'tarjeta repasada', 'tarjetas repasadas')}. ` : ''}${proximo < Infinity ? `Siguiente repaso ${enDias(proximo - hoy())}.` : ''}` }),
     el('button', { className: 'principal', textContent: 'Volver a los decks', onclick: verInicio }),
-    el('button', { className: 'enlace', style: 'width:100%', textContent: 'Practicar todo el deck sin cambiar las fechas', onclick: () => empezar(deck, true) }),
+    deHoy.length > 0 && el('button', { className: 'secundario', textContent: `Repetir las de hoy (${deHoy.length})`, onclick: () => empezar(deck, deHoy) }),
+    deHoy.length < deck.tarjetas.length && el('button', { className: 'secundario', textContent: `Practicar todo el deck (${deck.tarjetas.length})`, onclick: () => empezar(deck, deck.tarjetas) }),
+    el('p', { className: 'suave', style: 'margin:12px 0 0;text-align:center', textContent: 'Repetir o practicar no cambia las fechas de repaso.' }),
     anterior && el('button', { className: 'enlace', style: 'width:100%', textContent: 'Deshacer la última', onclick: deshacer })));
 }
 
