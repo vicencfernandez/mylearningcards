@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarjetas</title>
+<!-- Repositorio con la carpeta decks/, como "usuario/repo". Vacío: se deduce de la dirección de GitHub Pages. -->
+<meta name="repositorio" content="">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tarjetas">
+<meta name="theme-color" content="#e6ebf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171d" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --fondo: #e6ebf0; --papel: #fff; --tinta: #17212b; --suave: #566472;
+  --linea: #d2dae2; --azul: #2348c5; --sobre-azul: #fff; --margen: #d9485f;
+  --rojo: #b3263f; --ocre: #865300; --verde: #17693f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #12171d; --papel: #1d252e; --tinta: #edf1f5; --suave: #9dabb8;
+    --linea: #313c47; --azul: #9db4ff; --sobre-azul: #10183a; --margen: #e0647a;
+    --rojo: #ff9aaa; --ocre: #f0bd6a; --verde: #83d6a7;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.4 -apple-system, system-ui, sans-serif; }
+#app {
+  max-width: 620px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 16px)
+           calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 16px);
+}
+h1, h2, .texto { font-family: ui-rounded, -apple-system, system-ui, sans-serif; }
+h1 { font-size: 32px; line-height: 1.15; margin: 12px 0 4px; }
+h2 { font-size: 20px; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.suave { color: var(--suave); font-size: 15px; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.principal { background: var(--azul); color: var(--sobre-azul); font-weight: 600; border-radius: 12px; padding: 14px 18px; width: 100%; min-height: 50px; }
+.enlace { color: var(--azul); min-height: 44px; padding: 0 4px; }
+.enlace:disabled { color: var(--suave); opacity: .5; }
+
+.decks { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 10px; }
+.deck { width: 100%; text-align: left; display: flex; align-items: center; gap: 14px; background: var(--papel); border-radius: 12px; padding: 14px 16px; min-height: 72px; }
+.deck > span:first-child { flex: 1; min-width: 0; }
+.deck strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.deck small { display: block; color: var(--suave); font-size: 14px; }
+.deck .aviso { color: var(--ocre); }
+.hoy { text-align: center; font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; color: var(--azul); line-height: 1.1; }
+.hoy small { font-weight: 400; font-size: 13px; }
+.panel { background: var(--papel); border-radius: 12px; padding: 18px; margin: 20px 0; }
+.pie { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; }
+
+.barra { display: flex; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; }
+.tarjeta {
+  flex: 1; margin: 10px 0 14px; background: var(--papel); border-radius: 14px; display: flex; flex-direction: column;
+  width: 100%; text-align: center; padding: 0; overflow: hidden; min-height: 240px;
+}
+.cara { padding: 28px 22px; display: flex; align-items: center; justify-content: center; }
+.pregunta { flex: 1; }
+.respuesta { flex: 1; border-top: 2px solid var(--margen); }
+.texto { font-size: 27px; line-height: 1.3; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.respuesta .texto { font-weight: 400; }
+.largo .texto { font-size: 20px; line-height: 1.4; }
+.notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.nota { background: var(--papel); border-radius: 12px; padding: 10px 2px; min-height: 62px; font-weight: 600; font-size: 15px; }
+.nota small { display: block; color: var(--suave); font-weight: 400; font-size: 13px; }
+.n0 { color: var(--rojo); } .n1 { color: var(--ocre); } .n2 { color: var(--azul); } .n3 { color: var(--verde); }
+.notas.dos { grid-template-columns: 1fr 1fr; }
+.fin { margin: auto 0; }
+.fin button { margin-top: 10px; }
+label.campo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+input[type=number] { font: inherit; width: 84px; padding: 10px; border: 1px solid var(--suave); border-radius: 10px; background: var(--fondo); color: inherit; text-align: right; }
+#mensaje {
+  position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 90px); margin: auto; max-width: 420px;
+  background: var(--tinta); color: var(--fondo); border-radius: 12px; padding: 12px 16px; text-align: center;
+}
+#mensaje:empty { display: none; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="mensaje" role="status"></div>
+<script>
+'use strict';
+
+/* ---------- Utilidades ---------- */
+const app = document.getElementById('app');
+
+function el(etiqueta, props = {}, ...hijos) {
+  const nodo = Object.assign(document.createElement(etiqueta), props);
+  nodo.append(...hijos.flat().filter(h => h !== null && h !== undefined && h !== false));
+  return nodo;
+}
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+
+let relojMensaje;
+function avisar(texto) {
+  const caja = document.getElementById('mensaje');
+  caja.textContent = texto;
+  clearTimeout(relojMensaje);
+  relojMensaje = setTimeout(() => { caja.textContent = ''; }, 5000);
+}
+
+// Número de día en hora local, para que "mañana" sea mañana en el calendario.
+function hoy() {
+  const d = new Date();
+  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+}
+
+function resumen(texto) { // hash cyrb53
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto.charCodeAt(i);
+    a = Math.imul(a ^ c, 2654435761);
+    b = Math.imul(b ^ c, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
+
+/* ---------- Lectura de CSV ---------- */
+// Excel guarda según el idioma con ; o con , y no siempre en UTF-8.
+function descodificar(bytes) {
+  const b = new Uint8Array(bytes);
+  if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(b); }
+  catch { return new TextDecoder('windows-1252').decode(b); }
+}
+
+function filasCsv(texto, sep) {
+  const filas = [];
+  let fila = [], campo = '', comillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (comillas) {
+      if (c !== '"') campo += c;
+      else if (texto[i + 1] === '"') { campo += '"'; i++; }
+      else comillas = false;
+    } else if (c === '"' && campo.trim() === '') { campo = ''; comillas = true; }
+    else if (c === sep) { fila.push(campo.trim()); campo = ''; }
+    else if (c === '\n') { fila.push(campo.trim()); filas.push(fila); fila = []; campo = ''; }
+    else campo += c;
+  }
+  fila.push(campo.trim());
+  filas.push(fila);
+  return filas.filter(f => f.some(Boolean));
+}
+
+const CAB_PREGUNTA = ['pregunta', 'anverso', 'frente', 'término', 'termino', 'question', 'front'];
+const CAB_RESPUESTA = ['respuesta', 'reverso', 'dorso', 'definición', 'definicion', 'answer', 'back'];
+const esCabecera = f => !!f && f.length > 1 &&
+  CAB_PREGUNTA.includes(f[0].toLowerCase()) && CAB_RESPUESTA.includes(f[1].toLowerCase());
+
+function leerDeck(ruta, texto) {
+  texto = texto.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').replace(/^sep=.\n/i, '');
+  const opciones = ['\t', ';', ','].map(sep => {
+    const filas = filasCsv(texto, sep);
+    return { filas, puntos: esCabecera(filas[0]) ? Infinity : filas.filter(f => f[0] && f[1]).length };
+  });
+  let { filas } = opciones.reduce((mejor, o) => (o.puntos > mejor.puntos ? o : mejor));
+  if (esCabecera(filas[0])) filas = filas.slice(1);
+
+  const vistas = new Map();
+  const tarjetas = [];
+  for (const [pregunta, respuesta] of filas) {
+    if (!pregunta || !respuesta) continue;
+    const n = (vistas.get(pregunta) || 0) + 1;
+    vistas.set(pregunta, n);
+    tarjetas.push({ id: resumen(`${ruta}\n${pregunta.normalize('NFC')}${n > 1 ? `\n${n}` : ''}`), pregunta, respuesta });
+  }
+  const partes = ruta.normalize('NFC').split('/').slice(1);
+  const nombre = partes.pop().replace(/\.(csv|tsv|txt)$/i, '').replace(/_/g, ' ');
+  return { ruta, nombre, carpeta: partes.join(' / '), tarjetas, incompletas: filas.length - tarjetas.length };
+}
+
+/* ---------- Progreso y ajustes ---------- */
+function leerLocal(clave, defecto) {
+  try { return JSON.parse(localStorage.getItem(clave)) || defecto; } catch { return defecto; }
+}
+function guardarLocal(clave, valor) {
+  try { localStorage.setItem(clave, JSON.stringify(valor)); }
+  catch { avisar('No se ha podido guardar el progreso en este dispositivo.'); }
+}
+// Por tarjeta: v = día en que vence, i = intervalo en días, f = facilidad,
+// p = día en que se vio por primera vez, t = momento del último repaso.
+let progreso = leerLocal('tarjetas.progreso', {});
+let ajustes = { nuevasPorDia: 20, ...leerLocal('tarjetas.ajustes', {}) };
+
+const OTRA = 0, DIFICIL = 1, BIEN = 2, FACIL = 3;
+
+function siguiente(previo, nota) {
+  const dia = hoy();
+  const e = previo || { i: 0, f: 2.5, p: dia };
+  let { i, f } = e;
+  if (nota === OTRA) { i = 0; f = Math.max(1.3, f - 0.2); }
+  else {
+    const dificil = i ? Math.max(i + 1, Math.round(i * 1.2)) : 1;
+    const bien = i ? Math.max(dificil + 1, Math.round(i * f)) : 2;
+    const facil = i ? Math.max(bien + 1, Math.round(i * f * 1.3)) : 4;
+    if (nota === DIFICIL) f = Math.max(1.3, f - 0.15);
+    if (nota === FACIL) f = Math.min(3, f + 0.1);
+    i = Math.min(365, [0, dificil, bien, facil][nota]);
+  }
+  return { v: dia + i, i, f: Math.round(f * 100) / 100, p: e.p, t: Date.now() };
+}
+
+function pendientes(deck) {
+  const dia = hoy();
+  const repasos = [], nuevas = [];
+  let vistasHoy = 0, proximo = Infinity;
+  for (const t of deck.tarjetas) {
+    const e = progreso[t.id];
+    if (!e) { nuevas.push(t); continue; }
+    if (e.p === dia) vistasHoy++;
+    if (e.v <= dia) repasos.push(t); else proximo = Math.min(proximo, e.v);
+  }
+  const cupo = Math.max(0, ajustes.nuevasPorDia - vistasHoy);
+  if (nuevas.length > cupo) proximo = dia + 1;
+  return { repasos, nuevas: nuevas.slice(0, cupo), sinVer: nuevas.length, proximo };
+}
+
+function enDias(n) {
+  if (n <= 0) return 'hoy';
+  if (n === 1) return 'mañana';
+  if (n < 31) return `en ${n} días`;
+  return n < 345 ? `en ${plural(Math.round(n / 30), 'mes', 'meses')}` : 'en 1 año';
+}
+
+/* ---------- Decks desde GitHub ---------- */
+let decks = [];
+let estado = { cargando: true, error: '' };
+const CLAVE_DECKS = new URL('decks-guardados.json', location.href).href;
+
+function repositorio() {
+  const fijo = document.querySelector('meta[name=repositorio]').content.trim();
+  if (fijo) return fijo;
+  if (!location.hostname.endsWith('.github.io')) return null;
+  return `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1] || location.hostname}`;
+}
+
+async function leerGuardados() {
+  try {
+    const r = await (await caches.open('tarjetas-decks')).match(CLAVE_DECKS);
+    return r ? await r.json() : null;
+  } catch { return null; }
+}
+
+async function pedir(url, opciones) {
+  let r;
+  try { r = await fetch(url, { cache: 'no-store', ...opciones }); }
+  catch { throw new Error('Sin conexión.'); }
+  if (r.ok) return r;
+  if (r.status === 403 || r.status === 429) throw new Error('GitHub limita las consultas por hora. Prueba más tarde.');
+  if (r.status === 404) throw new Error('No se encuentra el repositorio en GitHub, o es privado.');
+  throw new Error(`GitHub ha respondido con el error ${r.status}.`);
+}
+
+async function descargar(guardado) {
+  const repo = repositorio();
+  if (!repo) throw new Error('Falta indicar el repositorio en index.html.');
+  const api = `https://api.github.com/repos/${repo}`;
+  const commit = (await (await pedir(`${api}/commits/HEAD`, { headers: { Accept: 'application/vnd.github.sha' } })).text()).trim();
+  if (guardado && guardado.commit === commit) return guardado;
+
+  const arbol = await (await pedir(`${api}/git/trees/${commit}?recursive=1`)).json();
+  const antes = new Map((guardado ? guardado.archivos : []).map(a => [a.ruta, a]));
+  const archivos = await Promise.all(arbol.tree
+    .filter(a => a.type === 'blob' && /^decks\/.+\.(csv|tsv|txt)$/i.test(a.path))
+    .map(async a => {
+      const previo = antes.get(a.path);
+      if (previo && previo.sha === a.sha) return previo;
+      // La dirección lleva el commit: así nunca llega una copia antigua de la caché de GitHub.
+      const ruta = a.path.split('/').map(encodeURIComponent).join('/');
+      const r = await pedir(`https://raw.githubusercontent.com/${repo}/${commit}/${ruta}`);
+      return { ruta: a.path, sha: a.sha, texto: descodificar(await r.arrayBuffer()) };
+    }));
+  const nuevo = { commit, archivos };
+  try { await (await caches.open('tarjetas-decks')).put(CLAVE_DECKS, new Response(JSON.stringify(nuevo))); }
+  catch { avisar('Los decks no se han podido guardar para usarlos sin conexión.'); }
+  return nuevo;
+}
+
+function usar(datos) {
+  decks = datos.archivos.map(a => leerDeck(a.ruta, a.texto))
+    .sort((a, b) => a.ruta.localeCompare(b.ruta, 'es', { numeric: true }));
+}
+
+let sincronizando = false;
+async function sincronizar() {
+  if (sincronizando) return;
+  sincronizando = true;
+  estado = { cargando: true, error: '' };
+  if (vista === 'inicio') verInicio();
+  const guardado = await leerGuardados();
+  if (guardado) { usar(guardado); if (vista === 'inicio') verInicio(); }
+  try {
+    usar(await descargar(guardado));
+    estado = { cargando: false, error: '' };
+  } catch (e) {
+    estado = { cargando: false, error: e.message };
+  }
+  sincronizando = false;
+  if (vista === 'inicio') verInicio();
+}
+
+/* ---------- Pantalla de inicio ---------- */
+let vista = 'inicio';
+
+function pintar(...nodos) {
+  app.replaceChildren(...nodos.filter(Boolean));
+}
+
+function verInicio() {
+  vista = 'inicio';
+  const datos = decks.map(d => ({ d, p: pendientes(d) }));
+  const total = datos.reduce((s, { p }) => s + p.repasos.length + p.nuevas.length, 0);
+
+  const lista = el('ul', { className: 'decks' }, datos.map(({ d, p }) => {
+    const n = p.repasos.length + p.nuevas.length;
+    const detalle = !d.tarjetas.length ? 'Sin tarjetas'
+      : !n && p.proximo < Infinity ? `Al día. Siguiente repaso ${enDias(p.proximo - hoy())}`
+      : `${plural(d.tarjetas.length, 'tarjeta', 'tarjetas')}, ${p.sinVer} sin ver`;
+    return el('li', {}, el('button', { className: 'deck', disabled: !d.tarjetas.length, onclick: () => empezar(d) },
+      el('span', {},
+        el('strong', { textContent: d.nombre }),
+        d.carpeta && el('small', { textContent: d.carpeta }),
+        el('small', { textContent: detalle }),
+        d.incompletas > 0 && el('small', { className: 'aviso', textContent: `${plural(d.incompletas, 'fila', 'filas')} sin pregunta o respuesta` })),
+      n > 0 && el('span', { className: 'hoy' }, String(n), el('small', { textContent: 'para hoy' }))));
+  }));
+
+  const linea = estado.cargando ? 'Buscando decks en GitHub…'
+    : estado.error ? `${estado.error}${decks.length ? ' Usas los decks guardados.' : ''}`
+    : total ? `${plural(total, 'tarjeta', 'tarjetas')} para hoy` : decks.length ? 'Has terminado por hoy' : '';
+
+  pintar(
+    el('h1', { textContent: 'Tarjetas' }),
+    el('p', { className: 'suave', textContent: linea }),
+    decks.length ? lista : !estado.cargando && !estado.error && el('div', { className: 'panel' },
+      el('h2', { textContent: 'Todavía no hay decks' }),
+      el('p', { textContent: 'Sube un archivo CSV a la carpeta decks de tu repositorio y pulsa Actualizar.' })),
+    el('div', { className: 'pie' },
+      el('button', { className: 'enlace', textContent: 'Actualizar', disabled: estado.cargando, onclick: sincronizar }),
+      el('button', { className: 'enlace', textContent: 'Ajustes', onclick: verAjustes })));
+}
+
+/* ---------- Sesión de repaso ---------- */
+let sesion = null;
+
+function barajar(lista) {
+  const a = [...lista];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function empezar(deck, libre = false) {
+  const p = pendientes(deck);
+  const cola = libre ? barajar(deck.tarjetas) : [...barajar(p.repasos), ...p.nuevas];
+  sesion = { deck, libre, cola, hechas: 0, girada: false, anterior: null };
+  if (cola.length) verTarjeta(); else verFin();
+}
+
+function verTarjeta() {
+  vista = 'sesion';
+  const { deck, cola, girada, libre, anterior } = sesion;
+  const t = cola[0];
+  const largo = t.pregunta.length > 120 || t.respuesta.length > 120;
+
+  const cara = (clase, texto) => el('span', { className: `cara ${clase}` }, el('span', { className: 'texto', textContent: texto }));
+  const tarjeta = el(girada ? 'div' : 'button', { className: `tarjeta${largo ? ' largo' : ''}` },
+    cara('pregunta', t.pregunta), girada && cara('respuesta', t.respuesta));
+  if (!girada) tarjeta.onclick = girar;
+
+  const boton = (nota, texto) => el('button', { className: `nota n${nota}`, onclick: () => puntuar(nota) }, texto,
+    !libre && el('small', { textContent: nota === OTRA ? 'ahora' : enDias(siguiente(progreso[t.id], nota).i).replace('en ', '') }));
+
+  pintar(
+    el('div', { className: 'barra' },
+      el('button', { className: 'enlace', textContent: 'Salir', onclick: verInicio }),
+      el('span', { className: 'suave', textContent: `${libre ? 'Práctica: q' : 'Q'}uedan ${cola.length}` }),
+      el('button', { className: 'enlace', textContent: 'Deshacer', disabled: !anterior, onclick: deshacer })),
+    el('div', { className: 'suave', style: 'text-align:center', textContent: deck.nombre }),
+    tarjeta,
+    !girada ? el('button', { className: 'principal', textContent: 'Ver respuesta', onclick: girar })
+      : libre ? el('div', { className: 'notas dos' }, boton(OTRA, 'Otra vez'), boton(BIEN, 'La sé'))
+      : el('div', { className: 'notas' }, boton(OTRA, 'Otra vez'), boton(DIFICIL, 'Difícil'), boton(BIEN, 'Bien'), boton(FACIL, 'Fácil')));
+  window.scrollTo(0, 0);
+}
+
+function girar() { sesion.girada = true; verTarjeta(); }
+
+function puntuar(nota) {
+  const t = sesion.cola[0];
+  sesion.anterior = { cola: sesion.cola, hechas: sesion.hechas, id: t.id, progreso: progreso[t.id] };
+  if (!sesion.libre) {
+    progreso[t.id] = siguiente(progreso[t.id], nota);
+    guardarLocal('tarjetas.progreso', progreso);
+  }
+  const resto = sesion.cola.slice(1);
+  if (nota === OTRA) resto.splice(4, 0, t); else sesion.hechas++;
+  sesion.cola = resto;
+  sesion.girada = false;
+  if (resto.length) verTarjeta(); else verFin();
+}
+
+function deshacer() {
+  const a = sesion.anterior;
+  if (!a) return;
+  if (!sesion.libre) {
+    if (a.progreso) progreso[a.id] = a.progreso; else delete progreso[a.id];
+    guardarLocal('tarjetas.progreso', progreso);
+  }
+  Object.assign(sesion, { cola: a.cola, hechas: a.hechas, girada: true, anterior: null });
+  verTarjeta();
+}
+
+function verFin() {
+  vista = 'fin';
+  const { deck, hechas, anterior } = sesion;
+  const { proximo } = pendientes(deck);
+  pintar(el('div', { className: 'fin' },
+    el('h1', { textContent: hechas ? 'Deck terminado' : 'Nada pendiente hoy' }),
+    el('p', { className: 'suave', textContent: `${deck.nombre}. ${hechas ? `${plural(hechas, 'tarjeta repasada', 'tarjetas repasadas')}. ` : ''}${proximo < Infinity ? `Siguiente repaso ${enDias(proximo - hoy())}.` : ''}` }),
+    el('button', { className: 'principal', textContent: 'Volver a los decks', onclick: verInicio }),
+    el('button', { className: 'enlace', style: 'width:100%', textContent: 'Practicar todo el deck sin cambiar las fechas', onclick: () => empezar(deck, true) }),
+    anterior && el('button', { className: 'enlace', style: 'width:100%', textContent: 'Deshacer la última', onclick: deshacer })));
+}
+
+/* ---------- Ajustes y copia de seguridad ---------- */
+function verAjustes() {
+  vista = 'ajustes';
+  const n = Object.keys(progreso).length;
+  const archivo = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => importar(archivo.files[0]) });
+  pintar(
+    el('div', { className: 'barra' }, el('button', { className: 'enlace', textContent: 'Volver', onclick: verInicio })),
+    el('h1', { textContent: 'Ajustes' }),
+    el('div', { className: 'panel' },
+      el('label', { className: 'campo' }, 'Tarjetas nuevas al día por deck',
+        el('input', { type: 'number', min: 0, max: 999, inputMode: 'numeric', value: ajustes.nuevasPorDia, onchange: e => {
+          const v = Math.min(999, Math.max(0, Math.round(Number(e.target.value))));
+          ajustes.nuevasPorDia = e.target.value === '' || Number.isNaN(v) ? 20 : v;
+          e.target.value = ajustes.nuevasPorDia;
+          guardarLocal('tarjetas.ajustes', ajustes);
+        } }))),
+    el('div', { className: 'panel' },
+      el('h2', { textContent: 'Copia del progreso' }),
+      el('p', { className: 'suave', textContent: `El progreso (${plural(n, 'tarjeta vista', 'tarjetas vistas')}) solo está en este dispositivo. Exporta una copia de vez en cuando.` }),
+      el('button', { className: 'principal', textContent: 'Exportar progreso', onclick: exportar }),
+      el('button', { className: 'enlace', style: 'width:100%;margin-top:8px', textContent: 'Importar una copia', onclick: () => archivo.click() }),
+      archivo));
+}
+
+async function exportar() {
+  const d = new Date();
+  const fecha = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');
+  const f = new File([JSON.stringify({ app: 'tarjetas', version: 1, progreso, ajustes })], `progreso-tarjetas-${fecha}.json`, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(f);
+  el('a', { href: url, download: f.name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+async function importar(f) {
+  if (!f) return;
+  let entradas;
+  try {
+    const datos = JSON.parse(await f.text());
+    if (datos.app !== 'tarjetas') throw new Error();
+    entradas = Object.entries(datos.progreso).filter(([, e]) => e && ['v', 'i', 'f', 'p', 't'].every(k => Number.isFinite(e[k])));
+  } catch { avisar('Este archivo no es una copia del progreso.'); return; }
+  // Si una tarjeta está en los dos sitios, vale el repaso más reciente.
+  let cambios = 0;
+  for (const [id, e] of entradas) {
+    if (!progreso[id] || progreso[id].t < e.t) { progreso[id] = e; cambios++; }
+  }
+  guardarLocal('tarjetas.progreso', progreso);
+  verAjustes();
+  avisar(cambios ? `Progreso recuperado: ${plural(cambios, 'tarjeta', 'tarjetas')}.` : 'La copia no tiene nada más reciente.');
+}
+
+/* ---------- Arranque ---------- */
+document.addEventListener('keydown', e => {
+  if (vista !== 'sesion' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!sesion.girada && (e.key === ' ' || e.key === 'Enter')) {
+    if (e.target.closest && e.target.closest('.enlace')) return;
+    e.preventDefault(); girar();
+  } else if (sesion.girada && (sesion.libre ? '13' : '1234').includes(e.key)) puntuar(Number(e.key) - 1);
+});
+let ultimaVisita = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { ultimaVisita = Date.now(); return; }
+  if (vista !== 'inicio') return;
+  if (Date.now() - ultimaVisita > 60000) sincronizar(); else verInicio();
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+sincronizar();
+</script>
+</body>
+</html>
