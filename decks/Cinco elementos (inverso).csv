@@ -1,8 +1,8 @@
 ﻿pregunta;respuesta
 Músculos, carne;"Tierra
 Ser humano
-Cuerpo"
-Expansión;"Fuego
+Tejido"
+Expansión;"Madera
 Naturaleza
 Movimiento"
 Amarillo;"Tierra
@@ -22,7 +22,7 @@ Naturaleza
 Color"
 Huesos, médula, cerebro;"Agua
 Ser humano
-Cuerpo"
+Tejido"
 Reflexión;"Tierra
 Ser humano
 Emoción"
@@ -31,7 +31,7 @@ Ser humano
 Líquido"
 Primavera;"Madera
 Naturaleza
-Tiempo (estación)"
+Estación"
 Pulmón;"Metal
 Ser humano
 Órgano"
@@ -40,10 +40,10 @@ Ser humano
 Sentido"
 Sur;"Fuego
 Naturaleza
-Espacio"
+Punto cardinal"
 Frío;"Agua
 Naturaleza
-Qi"
+Energía cósmica"
 Sudor;"Fuego
 Ser humano
 Líquido"
@@ -55,22 +55,22 @@ Naturaleza
 Sabor"
 Invierno;"Agua
 Naturaleza
-Tiempo (estación)"
+Estación"
 Picante;"Metal
 Naturaleza
 Sabor"
 Verano;"Fuego
 Naturaleza
-Tiempo (estación)"
+Estación"
 Vesícula biliar;"Madera
 Ser humano
 Entraña"
 Norte;"Agua
 Naturaleza
-Espacio"
+Punto cardinal"
 Calor;"Fuego
 Naturaleza
-Qi"
+Energía cósmica"
 Tristeza;"Metal
 Ser humano
 Emoción"
@@ -80,7 +80,7 @@ Entraña"
 Orejas;"Agua
 Ser humano
 Sentido"
-Ascenso;"Madera
+Ascenso;"Fuego
 Naturaleza
 Movimiento"
 Gemido;"Agua
@@ -88,7 +88,7 @@ Ser humano
 Sonido"
 Viento;"Madera
 Naturaleza
-Qi"
+Energía cósmica"
 Risa;"Fuego
 Ser humano
 Sonido"
@@ -97,13 +97,13 @@ Ser humano
 Líquido"
 Final de verano / final de estación;"Tierra
 Naturaleza
-Tiempo (estación)"
+Estación"
 Negro;"Agua
 Naturaleza
 Color"
 Otoño;"Metal
 Naturaleza
-Tiempo (estación)"
+Estación"
 Estómago;"Tierra
 Ser humano
 Entraña"
@@ -115,7 +115,7 @@ Naturaleza
 Sabor"
 Tendones;"Madera
 Ser humano
-Cuerpo"
+Tejido"
 Saliva fluida;"Tierra
 Ser humano
 Líquido"
@@ -139,31 +139,31 @@ Naturaleza
 Movimiento"
 Vasos sanguíneos;"Fuego
 Ser humano
-Cuerpo"
+Tejido"
 Oeste;"Metal
 Naturaleza
-Espacio"
+Punto cardinal"
 Descenso;"Agua
 Naturaleza
 Movimiento"
 Humedad;"Tierra
 Naturaleza
-Qi"
+Energía cósmica"
 Lengua;"Fuego
 Ser humano
 Sentido"
 Este;"Madera
 Naturaleza
-Espacio"
+Punto cardinal"
 Piel;"Metal
 Ser humano
-Cuerpo"
+Tejido"
 Canto;"Tierra
 Ser humano
 Sonido"
 Sequedad;"Metal
 Naturaleza
-Qi"
+Energía cósmica"
 Vejiga;"Agua
 Ser humano
 Entraña"
@@ -172,7 +172,7 @@ Naturaleza
 Sabor"
 Centro;"Tierra
 Naturaleza
-Espacio"
+Punto cardinal"
 Ira;"Madera
 Ser humano
 Emoción"

@@ -1,7 +1,7 @@
 ﻿pregunta;respuesta
 "Madera
 Naturaleza
-Tiempo (estación)";Primavera
+Estación";Primavera
 "Metal
 Ser humano
 Órgano";Pulmón
@@ -16,7 +16,7 @@ Ser humano
 Emoción";Alegría
 "Tierra
 Naturaleza
-Qi";Humedad
+Energía cósmica";Humedad
 "Fuego
 Naturaleza
 Sabor";Amargo
@@ -31,7 +31,7 @@ Ser humano
 Sonido";Risa
 "Tierra
 Ser humano
-Cuerpo";Músculos, carne
+Tejido";Músculos, carne
 "Agua
 Ser humano
 Órgano";Riñón
@@ -40,7 +40,7 @@ Naturaleza
 Color";Amarillo
 "Madera
 Naturaleza
-Espacio";Este
+Punto cardinal";Este
 "Tierra
 Ser humano
 Sentido";Boca
@@ -49,10 +49,10 @@ Ser humano
 Líquido";Lágrimas
 "Fuego
 Naturaleza
-Espacio";Sur
+Punto cardinal";Sur
 "Madera
 Naturaleza
-Movimiento";Ascenso
+Movimiento";Expansión
 "Fuego
 Ser humano
 Entraña";Intestino delgado
@@ -64,7 +64,7 @@ Ser humano
 Líquido";Sudor
 "Agua
 Naturaleza
-Espacio";Norte
+Punto cardinal";Norte
 "Metal
 Naturaleza
 Color";Blanco
@@ -79,7 +79,7 @@ Ser humano
 Emoción";Miedo
 "Metal
 Naturaleza
-Espacio";Oeste
+Punto cardinal";Oeste
 "Agua
 Naturaleza
 Movimiento";Descenso
@@ -94,16 +94,16 @@ Ser humano
 Emoción";Tristeza
 "Agua
 Naturaleza
-Qi";Frío
+Energía cósmica";Frío
 "Metal
 Ser humano
-Cuerpo";Piel
+Tejido";Piel
 "Madera
 Naturaleza
 Color";Verde
 "Tierra
 Naturaleza
-Espacio";Centro
+Punto cardinal";Centro
 "Madera
 Ser humano
 Sonido";Grito
@@ -112,13 +112,13 @@ Naturaleza
 Movimiento";Estabilidad
 "Metal
 Naturaleza
-Qi";Sequedad
+Energía cósmica";Sequedad
 "Tierra
 Naturaleza
-Tiempo (estación)";Final de verano / final de estación
+Estación";Final de verano / final de estación
 "Agua
 Ser humano
-Cuerpo";Huesos, médula, cerebro
+Tejido";Huesos, médula, cerebro
 "Tierra
 Ser humano
 Entraña";Estómago
@@ -127,7 +127,7 @@ Naturaleza
 Sabor";Salado
 "Fuego
 Naturaleza
-Qi";Calor
+Energía cósmica";Calor
 "Metal
 Naturaleza
 Sabor";Picante
@@ -139,19 +139,19 @@ Ser humano
 Emoción";Reflexión
 "Madera
 Naturaleza
-Qi";Viento
+Energía cósmica";Viento
 "Fuego
 Naturaleza
-Tiempo (estación)";Verano
+Estación";Verano
 "Madera
 Ser humano
-Cuerpo";Tendones
+Tejido";Tendones
 "Fuego
 Naturaleza
 Color";Rojo
 "Metal
 Naturaleza
-Tiempo (estación)";Otoño
+Estación";Otoño
 "Agua
 Ser humano
 Sonido";Gemido
@@ -166,7 +166,7 @@ Ser humano
 Líquido";Saliva fluida
 "Fuego
 Naturaleza
-Movimiento";Expansión
+Movimiento";Ascenso
 "Madera
 Naturaleza
 Sabor";Ácido
@@ -178,7 +178,7 @@ Ser humano
 Órgano";Hígado
 "Fuego
 Ser humano
-Cuerpo";Vasos sanguíneos
+Tejido";Vasos sanguíneos
 "Tierra
 Ser humano
 Sonido";Canto
@@ -190,7 +190,7 @@ Naturaleza
 Sabor";Dulce
 "Agua
 Naturaleza
-Tiempo (estación)";Invierno
+Estación";Invierno
 "Metal
 Ser humano
 Sentido";Nariz
